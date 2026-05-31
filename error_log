@@ -1,0 +1,17 @@
+[28-May-2026 07:51:51 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/mifmyho2/calista-bakery.mif.myhost.id/koneksi.php:2
+Stack trace:
+#0 /home/mifmyho2/calista-bakery.mif.myhost.id/koneksi.php(2): mysqli_connect()
+#1 /home/mifmyho2/calista-bakery.mif.myhost.id/proses_login.php(3): include('/home/mifmyho2/...')
+#2 {main}
+  thrown in /home/mifmyho2/calista-bakery.mif.myhost.id/koneksi.php on line 2
+[28-May-2026 10:24:46 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:24:49 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:24:50 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:25:01 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:25:02 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:25:37 UTC] PHP Parse error:  syntax error, unexpected identifier "date_default_timezone_set" in /home/mifmyho2/calista-bakery.mif.myhost.id/admin.php on line 31
+[28-May-2026 10:28:04 UTC] PHP Warning:  Undefined array key "username" in /home/mifmyho2/calista-bakery.mif.myhost.id/proses_login.php on line 5
+[28-May-2026 10:28:04 UTC] PHP Warning:  Undefined array key "password" in /home/mifmyho2/calista-bakery.mif.myhost.id/proses_login.php on line 6
+[28-May-2026 10:28:25 UTC] PHP Warning:  Undefined array key "username" in /home/mifmyho2/calista-bakery.mif.myhost.id/proses_login.php on line 5
+[28-May-2026 10:28:25 UTC] PHP Warning:  Undefined array key "password" in /home/mifmyho2/calista-bakery.mif.myhost.id/proses_login.php on line 6
+[28-May-2026 18:12:28 Asia/Jakarta] PHP Warning:  Undefined array key "email" in /home/mifmyho2/calista-bakery.mif.myhost.id/kirim_otp.php on line 25

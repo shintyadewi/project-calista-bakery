@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calista Bakery</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICON -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins;
+}
+
+/* ===== BACKGROUND FULL ===== */
+body {
+    background: 
+        linear-gradient(rgba(118, 4, 32, 0.7), rgba(118, 4, 32, 0.7)),
+        url('img/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    position: relative;
+    color: white;
+}
+
+/* overlay hero tetap ada */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.0);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* navbar */
+.navbar-custom {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    padding: 20px;
+}
+
+/* logo gambar */
+.logo-img {
+    width: 140px;
+}
+
+/* login icon */
+.login-icon {
+    font-size: 26px;
+    color: white;
+    transition: 0.3s;
+}
+
+.login-icon:hover {
+    color: #ffd6e7;
+    transform: scale(1.15);
+}
+
+/* tombol */
+.btn-custom {
+    background: linear-gradient(45deg, #8c2238, #c4455f);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+
+    box-shadow: 
+        0 6px 18px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-custom:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(45deg, #c4455f, #e05c77);
+
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.45),
+        0 0 12px rgba(255, 120, 150, 0.4);
+}
+
+/* container tombol bawah logo */
+.btn-group-custom {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 35px; /* ini yang ngatur jarak antar tombol */
+}
+
+/* smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* MENU NAVBAR */
+.navbar-custom a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-right: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+/* hover */
+.navbar-custom a:hover {
+    color: #ffd6e7;
+}
+
+/* garis bawah animasi */
+.navbar-custom a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background-color: #ffd6e7;
+    transition: 0.3s;
+}
+
+.navbar-custom a:hover::after {
+    width: 100%;
+}
+
+/* ===== SECTION ===== */
+#tentang, #kontak {
+    padding: 80px 20px;
+}
+
+/* judul */
+#tentang h3, #kontak h3 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* garis bawah */
+#tentang h3::after, #kontak h3::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background: #ffd6e7;
+    display: block;
+    margin: 10px auto;
+    border-radius: 5px;
+}
+
+/* TENTANG */
+#tentang {
+    background: #ffffff;
+}
+
+/* KONTAK */
+#kontak {
+    background: #f8f9fa;
+}
+
+/* text */
+#tentang p {
+    max-width: 700px;
+    margin: auto;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* kontak card */
+#kontak p {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px auto;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* map */
+#map {
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    height: 400px;
+}
+
+/* weather */
+#weatherCard {
+    opacity: 1;
+    transform: translateY(0);
+    transition: 0.3s ease;
+}
+
+#weatherCard.hide {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+
+    /* navbar */
+    .navbar-custom {
+
+        padding: 12px 15px;
+
+    }
+
+    .navbar-custom a {
+
+        font-size: 13px;
+        margin-right: 10px;
+
+    }
+
+    /* logo navbar */
+    .logo-img {
+
+        width: 90px;
+
+    }
+
+    /* hero */
+    .hero {
+
+        min-height: 100vh;
+        padding: 10px;
+
+    }
+
+    /* logo tengah */
+    .hero-content img {
+
+        width: 110px;
+
+    }
+
+    /* tombol */
+    .btn-group-custom {
+
+        gap: 12px;
+
+    }
+
+    .btn-custom {
+
+        padding: 10px 18px;
+        font-size: 14px;
+
+    }
+
+    /* text */
+    #tentang p,
+    #kontak p {
+
+        font-size: 14px;
+
+    }
+
+    /* map */
+    iframe {
+
+        width: 100%;
+        height: 300px;
+
+    }
+
+}</style>
+
+</head>
+<body>
+    
+
+<!-- NAVBAR -->
+<div class="navbar-custom d-flex justify-content-between align-items-center">
+
+    <img src="img/cb.png" class="logo-img">
+
+    <div>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Kontak</a>
+
+        <a href="login.php">Login</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero d-flex align-items-center text-center">
+  <div class="container hero-content">
+
+    <img src="img/logo.png" width="157">
+
+    <div class="btn-group-custom">
+        <a href="pesan.php" class="btn btn-custom btn-lg">Katalog</a> 
+        <a href="member.php" class="btn btn-custom btn-lg">Member</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="container mt-5">
+  <h3 class="text-center">Tentang Kami</h3>
+  <p class="text-center">
+    Kami adalah toko kue yang menghadirkan berbagai pilihan jajanan pasar dengan rasa lezat, bahan berkualitas, dan tampilan menarik.
+     Setiap produk dibuat dengan penuh ketelitian dan cinta untuk memberikan pengalaman manis terbaik bagi setiap pelanggan.
+  </p>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="container mt-5 mb-5">
+  <h3 class="text-center">Kontak Kami</h3>
+
+  <p class="text-center"><b>Alamat:</b> Mahkota Raya Rengganis Blok K1 No 56</p>
+  <p class="text-center"><b>Jam Buka:</b> 08.00 - 20.00</p>
+
+  <!-- MAP IFRAME (REPLACE LEAFLET) -->
+  <div class="container text-center">
+
+   <iframe 
+  src="https://maps.google.com/maps?q=Mahkota%20Raya%20Rengganis%20Blok%20K1%20No%2056&t=&z=15&ie=UTF8&iwloc=&output=embed"
+  width="100%" 
+  height="400"
+  style="border:0; border-radius:15px;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+    <!-- NAVIGASI BUTTON -->
+    <div class="mt-3">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Mahkota+Raya+Rengganis+Blok+K1+No+56"
+         target="_blank"
+         class="btn btn-light">
+         📍 Buka Navigasi Rute
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+    function toggleWeather(){
+        let card = document.getElementById("weatherFloatCard");
+        card.style.display = card.style.display === "block" ? "none" : "block";
+    }
+    
+    // 🌍 ambil lokasi + cuaca
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+    
+        let lat = pos.coords.latitude;
+        let lon = pos.coords.longitude;
+    
+        let res = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+        );
+    
+        let data = await res.json();
+        let suhu = data.current_weather.temperature;
+    
+        document.getElementById("f_lokasi").innerHTML = "📍 Lokasi terdeteksi";
+        document.getElementById("f_cuaca").innerHTML = "🌤 " + suhu + "°C";
+    
+        let rekom = "";
+    
+        if (suhu >= 30) {
+            rekom = "🍨 Es cake & cheesecake dingin";
+        } 
+        else if (suhu >= 24) {
+            rekom = "🍰 Brownies & bolu lembut";
+        } 
+        else {
+            rekom = "☕ Brownies hangat & kue kukus";
+        }
+    
+        document.getElementById("f_rekom").innerHTML = rekom;
+    
+    });
+    </script>
+</body>
+<!-- BUTTON -->
+<!--<div id="weatherBtn" onclick="toggleWeather()" style="
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:white;
+    color:black;
+    padding:12px 15px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    z-index:9999;
+">
+🌤 Cuaca
+</div>
+
+<!-- CARD 
+<div id="weatherCard" class="show" style="
+    position:fixed;
+    bottom:80px;
+    right:20px;
+    width:260px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    z-index:9999;
+    transition:0.3s;
+">
+    <div id="lokasi">📍 Loading...</div>
+    <div id="cuaca">🌤 Loading...</div>
+    <div id="rekom" style="margin-top:10px; font-weight:bold;"></div>
+</div>-->
+
+<!--<script>
+    let card = document.getElementById("weatherCard");
+    
+    // 🌤 AUTO OPEN SAAT HALAMAN DIBUKA
+    window.onload = function () {
+        card.classList.remove("hide"); // otomatis tampil
+    };
+    
+    // 🔘 TOGGLE (klik tombol untuk tutup/buka)
+    function toggleWeather() {
+        card.classList.toggle("hide");
+    }
+    
+    // 🌍 GEO + CUACA
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+    
+        let lat = pos.coords.latitude;
+        let lon = pos.coords.longitude;
+    
+        let res = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+        );
+    
+        let data = await res.json();
+        let suhu = data.current_weather.temperature;
+    
+        document.getElementById("lokasi").innerHTML = "📍 Lokasi terdeteksi";
+        document.getElementById("cuaca").innerHTML = "🌤 " + suhu + "°C";
+    
+        let rekom = "";
+    
+        if (suhu >= 30) {
+            rekom = "🍨 Es cake & cheesecake dingin";
+        } 
+        else if (suhu >= 24) {
+            rekom = "🍰 Brownies & bolu lembut";
+        } 
+        else {
+            rekom = "☕ Brownies hangat & kue kukus";
+        }
+    
+        document.getElementById("rekom").innerHTML = rekom;
+    
+    });
+    </script>-->
+</html>
